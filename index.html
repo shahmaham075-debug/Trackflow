@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackFlow - Smart Logistics & Supply Chain</title>
+    <meta name="description" content="TrackFlow is a smart logistics and shipment tracking platform for real-time visibility and supplier management.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="shortcut icon" href="favicon.ico">
+</head>
+<body>
+    <div id="scroll-progress-bar"></div>
+
+
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="loader-content">
+            <i class="fa-solid fa-route loader-icon"></i>
+            <div class="spinner-container">
+                <div class="spinner-outer"></div>
+                <div class="spinner-inner"></div>
+                <div class="spinner-center"></div>
+            </div>
+            <div id="loader-percent" class="mt-3 text-white fw-semibold small" style="letter-spacing: 2px;">0%</div>
+            <h4 class="mt-3 text-white fw-bold">Track<span class="text-secondary-color">Flow</span></h4>
+        </div>
+    </div>
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="mouse-glow-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3 preload-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-route text-secondary-color"></i> Track<span>Flow</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item" style="--item-index: 1;"><a class="nav-link px-3" href="#home">Home</a></li>
+                    <li class="nav-item" style="--item-index: 2;"><a class="nav-link px-3" href="#tracking">Tracking</a></li>
+                    <li class="nav-item" style="--item-index: 3;"><a class="nav-link px-3" href="#features">Features</a></li>
+                    <li class="nav-item" style="--item-index: 4;"><a class="nav-link px-3" href="#suppliers">Suppliers</a></li>
+                    <li class="nav-item" style="--item-index: 5;"><a class="nav-link px-3" href="#analytics">Analytics</a></li>
+                    <li class="nav-item" style="--item-index: 6;"><a class="nav-link px-3" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex ms-lg-3 align-items-center gap-3">
+                    <button id="theme-toggle" class="btn btn-link text-decoration-none p-0 fs-5" style="color: var(--text-dark);"><i class="fa-solid fa-moon"></i></button>
+                    <a href="#tracking" class="btn btn-primary-custom">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1" data-parallax-speed="0.25"></div>
+            <div class="shape shape-2" data-parallax-speed="-0.15"></div>
+            <div class="shape shape-3" data-parallax-speed="0.3"></div>
+            <div class="shape shape-4" data-parallax-speed="-0.2"></div>
+            <div class="shape shape-glass"></div>
+        </div>
+        <div class="container hero-content preload-hero-content">
+            <div class="row align-items-center min-vh-100 mt-5 mt-lg-0">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <span class="badge theme-badge text-primary border px-3 py-2 rounded-pill mb-3 shadow-sm">
+                        <i class="fa-solid fa-bolt text-warning me-2"></i> Next-Gen Logistics Platform
+                    </span>
+                    <h1 class="display-4 fw-bold mb-4">
+                        <span class="hero-word" style="animation-delay:0.05s">Smart</span>
+                        <span class="hero-word" style="animation-delay:0.15s">Logistics.</span> <br>
+                        <span class="text-gradient hero-highlight">
+                            <span class="hero-word" style="animation-delay:0.28s">Real-Time</span>
+                            <span class="hero-word" style="animation-delay:0.38s">Tracking.</span>
+                        </span> <br>
+                        <span class="hero-word" style="animation-delay:0.52s">Complete</span>
+                        <span class="hero-word" style="animation-delay:0.62s">Visibility.</span>
+                    </h1>
+                    <p class="lead text-muted mb-5">
+                        TrackFlow empowers businesses with end-to-end supply chain visibility, intelligent route optimization, and seamless supplier management in one intuitive platform.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#tracking" class="btn btn-primary-custom btn-lg preload-hero-btn"><i class="fa-solid fa-location-crosshairs me-2"></i> Track Shipment</a>
+                        <a href="#features" class="btn btn-outline-custom btn-lg preload-hero-btn">Explore Features</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 position-relative preload-hero-image">
+                    <div class="floating-stat stat-1" data-parallax-speed="0.2">
+                        <div class="text-secondary-color fs-4"><i class="fa-solid fa-check-circle" style="color: #2dd4bf;"></i></div>
+                        <div>
+                            <div class="fs-6 fw-bold">84% Finished</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Sprint goals achieved</div>
+                        </div>
+                    </div>
+                    <div class="floating-stat stat-2" data-parallax-speed="-0.15">
+                        <div class="fs-4"><i class="fa-solid fa-bolt" style="color: #818cf8;"></i></div>
+                        <div>
+                            <div class="fs-6 fw-bold">12 Automations</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Currently active</div>
+                        </div>
+                    </div>
+                    <!-- Dynamic Glass Dashboard Preview Wrapper -->
+                    <div class="parallax-scroll-wrapper" data-parallax-speed="-0.06">
+                        <!-- Dynamic Glass Dashboard Preview -->
+                        <div class="interactive-dashboard shadow-lg rounded-4 overflow-hidden" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
+                        <!-- Sidebar -->
+                        <div class="dash-sidebar">
+                            <div class="dash-logo"><i class="fa-solid fa-route"></i></div>
+                            <div class="dash-menu">
+                                <a href="#" class="active" data-tab="map" title="Real-time Map"><i class="fa-solid fa-earth-americas"></i></a>
+                                <a href="#" data-tab="shipments" title="Active Fleet"><i class="fa-solid fa-truck-moving"></i></a>
+                                <a href="#" data-tab="alerts" title="Operations Alerts"><i class="fa-solid fa-bell"></i></a>
+                            </div>
+                        </div>
+                        <!-- Main Content -->
+                        <div class="dash-main">
+                            <!-- Header -->
+                            <div class="dash-header d-flex justify-content-between align-items-center mb-3">
+                                <span class="fw-bold text-white small d-flex align-items-center gap-2">
+                                    <span class="live-indicator"></span> Live Operations Control
+                                </span>
+                                <div class="badge bg-secondary-glow text-white px-2 py-1 rounded-pill" style="font-size: 0.65rem;">NY-Hub Active</div>
+                            </div>
+                            <!-- Tab Content -->
+                            <div class="dash-tab-content">
+                                <!-- Map Tab -->
+                                <div class="dash-tab active" id="tab-map">
+                                    <div class="map-illustration">
+                                        <svg viewBox="0 0 400 200" class="svg-map w-100 h-100">
+                                            <!-- Connections -->
+                                            <path d="M50,150 Q150,60 220,110 T350,90" fill="none" stroke="rgba(0, 212, 255, 0.25)" stroke-width="2" stroke-dasharray="5 5"></path>
+                                            <path d="M50,150 Q110,130 220,110" fill="none" stroke="rgba(111, 255, 233, 0.2)" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                                            
+                                            <!-- Nodes -->
+                                            <circle cx="50" cy="150" r="7" fill="#6FFFE9" class="pulse-node"></circle>
+                                            <circle cx="220" cy="110" r="7" fill="#00D4FF" class="pulse-node"></circle>
+                                            <circle cx="350" cy="90" r="7" fill="#818cf8" class="pulse-node"></circle>
+                                            
+                                            <!-- Label Texts -->
+                                            <text x="35" y="170" fill="rgba(255,255,255,0.7)" font-size="9" font-weight="bold">NY Hub</text>
+                                            <text x="210" y="95" fill="rgba(255,255,255,0.7)" font-size="9" font-weight="bold">BOS Fac</text>
+                                            <text x="330" y="75" fill="rgba(255,255,255,0.7)" font-size="9" font-weight="bold">PHL Hub</text>
+                                            
+                                            <!-- Moving Indicators -->
+                                            <circle cx="50" cy="150" r="5" fill="#ffb703" class="map-truck-glow"></circle>
+                                            <circle cx="50" cy="150" r="4" fill="#ffb703" class="map-truck">
+                                                <animateMotion dur="7s" repeatCount="indefinite" path="M50,150 Q150,60 220,110 T350,90" />
+                                            </circle>
+                                        </svg>
+                                        <div class="map-overlay p-2 rounded shadow-sm border border-light-subtle">
+                                            <div class="small fw-semibold text-white">Truck #TRK-987</div>
+                                            <div class="text-white-50" style="font-size: 0.65rem;">Speed: 64 mph | Temp: 36.8°F</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Shipments Tab -->
+                                <div class="dash-tab" id="tab-shipments">
+                                    <div class="shipment-list small">
+                                        <div class="shipment-item active" data-ship="1">
+                                            <div class="d-flex justify-content-between align-items-center w-100">
+                                                <div><strong>TRK-987654321</strong><br><span class="text-white-50 text-extra-small">NY to Boston (In Transit)</span></div>
+                                                <span class="badge bg-success-glow text-white">Active</span>
+                                            </div>
+                                        </div>
+                                        <div class="shipment-item" data-ship="2">
+                                            <div class="d-flex justify-content-between align-items-center w-100">
+                                                <div><strong>TRK-102948576</strong><br><span class="text-white-50 text-extra-small">PHL to NY (At Hub)</span></div>
+                                                <span class="badge bg-info-glow text-white">Sorting</span>
+                                            </div>
+                                        </div>
+                                        <div class="shipment-item" data-ship="3">
+                                            <div class="d-flex justify-content-between align-items-center w-100">
+                                                <div><strong>TRK-582910482</strong><br><span class="text-white-50 text-extra-small">BOS to PHL (Delayed)</span></div>
+                                                <span class="badge bg-warning-glow text-white">Weather</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Alerts Tab -->
+                                <div class="dash-tab" id="tab-alerts">
+                                    <div class="alert-list small">
+                                        <div class="alert-item p-2 mb-2 rounded border border-warning-subtle text-warning">
+                                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Heavy wind delays on NY-NJ Turnpike. Re-routing TRK-582.
+                                        </div>
+                                        <div class="alert-item p-2 mb-2 rounded border border-success-subtle text-success">
+                                            <i class="fa-solid fa-check-circle me-1"></i> Cargo temperature threshold verified on TRK-987.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    </div>
+                    <!-- Hidden Fallback Image for compatibility -->
+                    <img src="dashboard_mockup.png" alt="Logistics Dashboard" class="d-none img-fluid rounded-4 shadow-lg hero-illustration" style="border: 2px solid var(--card-border);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Live Shipment Tracking -->
+    <section id="tracking" class="tracking-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card animate-on-scroll" data-aos="fade-up">
+                        <div class="text-center mb-4">
+                            <h2 class="h3">Track Your Shipment</h2>
+                            <p class="text-muted">Enter your tracking number for real-time status updates.</p>
+                        </div>
+                        
+                        <form class="search-box mb-5" id="tracking-search-form">
+                            <input type="text" placeholder="Enter Tracking ID (e.g., TRK-987654321)" required>
+                            <button type="submit" class="btn btn-primary-custom d-flex align-items-center gap-2" id="tracking-search-btn">
+                                <i class="fa-solid fa-search" id="btn-search-icon"></i>
+                                <span class="spinner-border spinner-border-sm d-none" id="btn-spinner" role="status" aria-hidden="true" style="width: 1rem; height: 1rem;"></span>
+                                <span id="btn-text">Track</span>
+                            </button>
+                        </form>
+
+                        <div class="tracking-results-wrapper mt-4">
+                            <!-- Skeleton Loader -->
+                            <div id="tracking-skeleton" class="d-none py-4">
+                                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                                    <div>
+                                        <div class="skeleton-line h-20 mb-2" style="width: 150px;"></div>
+                                        <div class="skeleton-line h-10" style="width: 80px;"></div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="skeleton-line h-10 mb-2 ms-auto" style="width: 100px;"></div>
+                                        <div class="skeleton-line h-20 ms-auto" style="width: 120px;"></div>
+                                    </div>
+                                </div>
+                                <div class="skeleton-line h-10 mb-5" style="width: 100%;"></div>
+                                <div class="row g-4 mt-3">
+                                    <div class="col-md-6"><div class="skeleton-box h-80"></div></div>
+                                    <div class="col-md-6"><div class="skeleton-box h-80"></div></div>
+                                </div>
+                            </div>
+
+                            <!-- Success Checkmark Animation Overlay -->
+                            <div id="tracking-success-anim" class="d-none text-center py-4">
+                                <div class="success-checkmark-svg-wrapper mx-auto mb-3">
+                                    <svg class="checkmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                                    </svg>
+                                </div>
+                                <h5 class="text-success-glow fw-bold">Shipment Located!</h5>
+                                <p class="text-muted small">Retrieving real-time dispatch telemetry...</p>
+                            </div>
+
+                            <!-- Actual Results -->
+                            <div id="tracking-actual-results" class="tracking-results">
+                                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                                    <div>
+                                        <h5 class="mb-1">Order #TRK-987654321</h5>
+                                        <span class="badge bg-success">In Transit</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <p class="text-muted mb-0 small">Estimated Delivery</p>
+                                        <h5 class="mb-0 text-primary">Today, 2:30 PM</h5>
+                                    </div>
+                                </div>
+
+                                <div class="timeline">
+                                     <div class="timeline-progress"></div>
+                                     <div class="timeline-step active" data-step="1" style="cursor: pointer;">
+                                         <div class="step-icon"><i class="fa-solid fa-box"></i></div>
+                                         <div class="step-label">Order Placed</div>
+                                     </div>
+                                     <div class="timeline-step active" data-step="2" style="cursor: pointer;">
+                                         <div class="step-icon"><i class="fa-solid fa-warehouse"></i></div>
+                                         <div class="step-label">Processed</div>
+                                     </div>
+                                     <div class="timeline-step active" data-step="3" style="cursor: pointer;">
+                                         <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                                         <div class="step-label">In Transit</div>
+                                     </div>
+                                     <div class="timeline-step" data-step="4" style="cursor: pointer;">
+                                         <div class="step-icon"><i class="fa-solid fa-house"></i></div>
+                                         <div class="step-label">Delivered</div>
+                                     </div>
+                                 </div>
+     
+                                 <div class="row mt-5 g-4" id="timeline-details-row">
+                                     <div class="col-md-6">
+                                         <div class="border rounded-3 p-3 theme-card-bg timeline-info-card">
+                                             <h6 class="text-muted mb-2"><i class="fa-solid fa-location-dot me-2 text-secondary-color"></i>Current Location</h6>
+                                             <p class="mb-0 fw-bold" id="timeline-loc">Distribution Center, New York</p>
+                                         </div>
+                                     </div>
+                                     <div class="col-md-6">
+                                         <div class="border rounded-3 p-3 theme-card-bg timeline-info-card">
+                                             <h6 class="text-muted mb-2"><i class="fa-solid fa-circle-info me-2 text-secondary-color"></i>Status Details</h6>
+                                             <p class="mb-0 fw-bold" id="timeline-status">In Transit - Shipment left sorting hub. Estimated delivery by today 2:30 PM.</p>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-6 section-heading-anim">Powerful Capabilities</h2>
+                <p class="text-muted lead">Everything you need to manage your supply chain efficiently.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card h-100 text-center feature-card" data-tilt data-tilt-max="10">
+                        <div class="feature-icon mx-auto position-relative">
+                            <lottie-player src="https://assets8.lottiefiles.com/packages/lf20_q5pk6p1k.json" background="transparent" speed="1" style="width: 50px; height: 50px; margin: auto;" loop autoplay></lottie-player>
+                            <i class="fa-solid fa-satellite-dish icon-fallback"></i>
+                        </div>
+                        <h5>Real-Time Tracking</h5>
+                        <p class="text-muted small mb-0">Monitor your entire fleet and deliveries in real time with precision GPS.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card h-100 text-center feature-card" data-tilt data-tilt-max="10">
+                        <div class="feature-icon mx-auto position-relative">
+                            <lottie-player src="https://assets4.lottiefiles.com/private_files/lf30_8n9a8y6e.json" background="transparent" speed="1" style="width: 50px; height: 50px; margin: auto;" loop autoplay></lottie-player>
+                            <i class="fa-solid fa-users-gear icon-fallback"></i>
+                        </div>
+                        <h5>Supplier Management</h5>
+                        <p class="text-muted small mb-0">Manage relationships, track performance, and automate communications.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card h-100 text-center feature-card" data-tilt data-tilt-max="10">
+                        <div class="feature-icon mx-auto position-relative">
+                            <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_nvn3jrcb.json" background="transparent" speed="1" style="width: 50px; height: 50px; margin: auto;" loop autoplay></lottie-player>
+                            <i class="fa-solid fa-route icon-fallback"></i>
+                        </div>
+                        <h5>Route Optimization</h5>
+                        <p class="text-muted small mb-0">AI-driven route planning to reduce fuel costs and improve delivery times.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="glass-card h-100 text-center feature-card" data-tilt data-tilt-max="10">
+                        <div class="feature-icon mx-auto position-relative">
+                            <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_wd1upgpx.json" background="transparent" speed="1" style="width: 50px; height: 50px; margin: auto;" loop autoplay></lottie-player>
+                            <i class="fa-solid fa-chart-pie icon-fallback"></i>
+                        </div>
+                        <h5>Analytics Dashboard</h5>
+                        <p class="text-muted small mb-0">Actionable insights and comprehensive reports on logistics performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curve Divider -->
+    <div class="section-divider-container">
+        <svg class="section-divider-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="divider-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--anim-secondary)" stop-opacity="0.1"/>
+                    <stop offset="50%" stop-color="var(--anim-accent)" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="var(--anim-secondary)" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,0 C360,80 720,10 1080,70 C1260,100 1380,80 1440,60 L1440,100 L0,100 Z" fill="var(--bg-alt)"></path>
+            <!-- Glowing stroke path -->
+            <path d="M0,0 C360,80 720,10 1080,70 C1260,100 1380,80 1440,60" fill="none" stroke="url(#divider-grad-1)" stroke-width="3" class="divider-glow-line"></path>
+        </svg>
+    </div>
+
+    <!-- 4. Interactive Dashboard Preview -->
+    <section class="dashboard-preview">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-heading-anim">Logistics at a Glance</h2>
+                <p class="text-muted">Real-time metrics from your command center.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="dash-card">
+                        <div class="dash-icon"><i class="fa-solid fa-truck-moving"></i></div>
+                        <div class="counter" data-target="1284">0</div>
+                        <div class="text-muted">Active Shipments</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="dash-card">
+                        <div class="dash-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="counter" data-target="8592">0</div>
+                        <div class="text-muted">Delivered Orders</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="dash-card">
+                        <div class="dash-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="counter" data-target="345">0</div>
+                        <div class="text-muted">Pending Orders</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="dash-card">
+                        <div class="dash-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="counter" data-target="98">0</div>
+                        <div class="text-muted">Avg Score (%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Process Workflow -->
+    <section class="process-section theme-bg-alt">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-heading-anim">How It Works</h2>
+                <p class="text-muted">Seamless operational workflow from order to delivery.</p>
+            </div>
+            <div class="row align-items-center justify-content-center text-center">
+                <div class="col-lg-2 col-md-4 process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-icon-wrapper"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h6 class="mb-0">Order Placed</h6>
+                </div>
+                <div class="col-lg-1 col-md-1 process-arrow" data-aos="fade-in" data-aos-delay="150">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="col-lg-2 col-md-4 process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-icon-wrapper"><i class="fa-solid fa-warehouse"></i></div>
+                    <h6 class="mb-0">Warehouse</h6>
+                </div>
+                <div class="col-lg-1 col-md-1 process-arrow" data-aos="fade-in" data-aos-delay="250">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="col-lg-2 col-md-4 process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-icon-wrapper"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h6 class="mb-0">In Transit</h6>
+                </div>
+                <div class="col-lg-1 col-md-1 process-arrow" data-aos="fade-in" data-aos-delay="350">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="col-lg-2 col-md-4 process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-icon-wrapper"><i class="fa-solid fa-people-carry-box"></i></div>
+                    <h6 class="mb-0">Out for Delivery</h6>
+                </div>
+                <div class="col-lg-1 col-md-1 process-arrow" data-aos="fade-in" data-aos-delay="450">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="col-lg-2 col-md-4 process-step" data-aos="fade-up" data-aos-delay="500">
+                    <div class="process-icon-wrapper bg-success text-white"><i class="fa-solid fa-check"></i></div>
+                    <h6 class="mb-0">Delivered</h6>
+                </div>
+            </div>
+
+            <!-- Before-and-After Productivity Comparison Slider -->
+            <div class="row justify-content-center mt-5 pt-5 comparison-row" data-aos="fade-up">
+                <div class="col-lg-10">
+                    <div class="text-center mb-4">
+                        <h4 class="h5 text-uppercase tracking-wider text-secondary-color fw-bold">Spreadsheet vs TrackFlow</h4>
+                        <h3 class="mb-3">Experience the Visual Upgrade</h3>
+                        <p class="text-muted">Drag the slider horizontally to compare a cluttered legacy table view with TrackFlow's sleek, responsive data console.</p>
+                    </div>
+                    <div class="before-after-slider-container shadow-lg rounded-4 overflow-hidden position-relative" style="height: 320px;">
+                        <!-- Before (Legacy View) -->
+                        <div class="slider-pane before-pane w-100 h-100 position-absolute top-0 start-0 overflow-hidden">
+                            <div class="pane-content p-4" style="background: #1e293b; color: #cbd5e1; height: 100%;">
+                                <div class="badge bg-danger mb-3">Legacy Spreadsheets (Manual Tracking)</div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-dark table-striped table-bordered text-extra-small" style="font-family: monospace; font-size: 0.75rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Destination</th>
+                                                <th>Status</th>
+                                                <th>Est. ETA</th>
+                                                <th>Notes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>TRK-987</td>
+                                                <td>Boston</td>
+                                                <td><span class="text-danger">DELAYED</span></td>
+                                                <td>--:--</td>
+                                                <td>Lost driver contact. Trying phone lines...</td>
+                                            </tr>
+                                            <tr>
+                                                <td>TRK-102</td>
+                                                <td>New York</td>
+                                                <td><span class="text-warning">UNKNOWN</span></td>
+                                                <td>Pending</td>
+                                                <td>Waiting for physical paper manifest to arrive.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>TRK-582</td>
+                                                <td>Philadelphia</td>
+                                                <td><span class="text-danger">OVERDUE</span></td>
+                                                <td>Yesterday</td>
+                                                <td>Route delayed at toll plaza, no backup GPS logs.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="p-2 bg-black bg-opacity-20 border border-danger-subtle rounded text-danger text-extra-small mt-3">
+                                    <i class="fa-solid fa-circle-exclamation me-2 animate-flash"></i> ERROR: Disconnected databases. Estimated 18% fuel cost loss due to route backtracking.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- After (TrackFlow View) -->
+                        <div class="slider-pane after-pane w-100 h-100 position-absolute top-0 start-0 overflow-hidden" style="width: 50%;">
+                            <div class="pane-content p-4" style="background: linear-gradient(135deg, #0b132b, #1e1b4b); color: white; height: 100%;">
+                                <div class="badge bg-secondary-glow mb-3">TrackFlow Operations Hub</div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="modern-card p-3 rounded border border-light-subtle text-white glass-slider-card">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span class="text-white-50 text-extra-small">ON-TIME DISPATCH</span>
+                                                <i class="fa-solid fa-truck-fast text-secondary-color"></i>
+                                            </div>
+                                            <h4 class="mb-1 text-white fw-bold fs-5">98.4% Efficiency</h4>
+                                            <div class="progress" style="height: 4px; background: rgba(255,255,255,0.15);">
+                                                <div class="progress-bar bg-cyan" role="progressbar" style="width: 98.4%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="modern-card p-3 rounded border border-light-subtle text-white glass-slider-card">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span class="text-white-50 text-extra-small">ROUTE RE-OPTIMIZATION</span>
+                                                <i class="fa-solid fa-route text-accent-color"></i>
+                                            </div>
+                                            <h4 class="mb-1 text-white fw-bold fs-5">14.2% Fuel Saved</h4>
+                                            <span class="text-success-glow text-extra-small"><i class="fa-solid fa-arrow-trend-up me-1"></i>+4% this month</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="modern-card p-2 rounded border border-light-subtle text-white glass-slider-card">
+                                            <span class="text-white-50 text-extra-small d-block mb-1">DYNAMIC SHIPMENT LOGS</span>
+                                            <div class="d-flex justify-content-between align-items-center text-extra-small">
+                                                <span class="text-white-50">TRK-987 Auto-Re-Route (Heavy Traffic Avoided)</span>
+                                                <span class="text-accent-color fw-bold"><i class="fa-solid fa-clock-rotate-left me-1"></i>Saved 42 mins</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Divider handle -->
+                        <div class="slider-divider position-absolute top-0 h-100 bg-white" style="width: 4px; cursor: ew-resize; z-index: 10; left: 50%;">
+                            <div class="slider-button position-absolute top-50 start-50 translate-middle bg-white rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 40px; height: 40px; border: 2px solid #00D4FF;">
+                                <i class="fa-solid fa-arrows-left-right text-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Supplier Management Section -->
+    <section id="suppliers" class="suppliers-section">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+                <div>
+                    <h2 class="section-heading-anim">Top Suppliers</h2>
+                    <p class="text-muted mb-0">Monitor and manage your vendor network.</p>
+                </div>
+                <a href="#" class="btn btn-outline-custom d-none d-md-block">View All</a>
+            </div>
+            <div class="row g-4">
+                <!-- Supplier 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card supplier-card h-100" data-tilt data-tilt-max="8">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="supplier-avatar">GL</div>
+                                <div>
+                                    <h5 class="mb-0">Global Logistics</h5>
+                                    <small class="text-muted">ID: #SUP-001</small>
+                                </div>
+                            </div>
+                            <span class="supplier-badge">Active</span>
+                        </div>
+                        <div class="row text-center mt-4 pt-3 border-top">
+                            <div class="col-6 border-end">
+                                <div class="fs-5 fw-bold text-primary">98.5%</div>
+                                <div class="text-muted small">Score</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="fs-5 fw-bold text-primary">1,240</div>
+                                <div class="text-muted small">Orders</div>
+                            </div>
+                        </div>
+                        <!-- Badges Showcase -->
+                        <div class="supplier-badges d-flex justify-content-center gap-2 mt-3 pt-2 border-top-dashed">
+                            <span class="badge bg-success-glow text-white achievement-badge" title="99% of shipments delivered on time"><i class="fa-solid fa-clock me-1"></i> On-Time Hero</span>
+                            <span class="badge bg-info-glow text-white achievement-badge" title="Uses 100% low emission vehicles"><i class="fa-solid fa-leaf me-1"></i> Eco Fleet</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Supplier 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card supplier-card h-100" data-tilt data-tilt-max="8">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="supplier-avatar" style="background:#8b5cf6;">FE</div>
+                                <div>
+                                    <h5 class="mb-0">FastExpress</h5>
+                                    <small class="text-muted">ID: #SUP-042</small>
+                                </div>
+                            </div>
+                            <span class="supplier-badge">Active</span>
+                        </div>
+                        <div class="row text-center mt-4 pt-3 border-top">
+                            <div class="col-6 border-end">
+                                <div class="fs-5 fw-bold text-primary">96.2%</div>
+                                <div class="text-muted small">Score</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="fs-5 fw-bold text-primary">856</div>
+                                <div class="text-muted small">Orders</div>
+                            </div>
+                        </div>
+                        <!-- Badges Showcase -->
+                        <div class="supplier-badges d-flex justify-content-center gap-2 mt-3 pt-2 border-top-dashed">
+                            <span class="badge bg-primary-glow text-white achievement-badge" title="Rapid processing within 2 hours"><i class="fa-solid fa-bolt me-1"></i> Fast Dispatch</span>
+                            <span class="badge bg-success-glow text-white achievement-badge" title="Zero reported damage incidents"><i class="fa-solid fa-shield-halved me-1"></i> Secure Safe</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Supplier 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card supplier-card h-100" data-tilt data-tilt-max="8">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="supplier-avatar" style="background:#f59e0b;">PT</div>
+                                <div>
+                                    <h5 class="mb-0">Prime Transit</h5>
+                                    <small class="text-muted">ID: #SUP-118</small>
+                                </div>
+                            </div>
+                            <span class="supplier-badge bg-warning text-dark">Review</span>
+                        </div>
+                        <div class="row text-center mt-4 pt-3 border-top">
+                            <div class="col-6 border-end">
+                                <div class="fs-5 fw-bold text-primary">88.4%</div>
+                                <div class="text-muted small">Score</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="fs-5 fw-bold text-primary">432</div>
+                                <div class="text-muted small">Orders</div>
+                            </div>
+                        </div>
+                        <!-- Badges Showcase -->
+                        <div class="supplier-badges d-flex justify-content-center gap-2 mt-3 pt-2 border-top-dashed">
+                            <span class="badge bg-warning-glow text-white achievement-badge" title="Certified for refrigerated food logistics"><i class="fa-solid fa-snowflake me-1"></i> Cold Chain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Analytics Section -->
+    <section id="analytics" class="analytics-section theme-bg-alt">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-heading-anim">Performance Analytics</h2>
+                <p class="text-muted">Data-driven insights to optimize your supply chain.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="glass-card shadow-sm border h-100 analytics-main-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h5 class="mb-0 text-gradient" id="analytics-title">Shipment Volume (Monthly)</h5>
+                            <div class="btn-group analytics-btn-group" role="group" style="border-radius: 20px; overflow: hidden; border: 1px solid var(--text-dark);">
+                                <button type="button" class="btn btn-sm btn-outline-custom active border-0 px-3 py-1 rounded-0" data-metric="volume">Volume</button>
+                                <button type="button" class="btn btn-sm btn-outline-custom border-0 px-3 py-1 rounded-0" data-metric="efficiency">Efficiency</button>
+                                <button type="button" class="btn btn-sm btn-outline-custom border-0 px-3 py-1 rounded-0" data-metric="emissions">Carbon</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="glass-card shadow-sm border mb-4">
+                        <h5 class="mb-4">Delivery Status</h5>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card shadow-sm border">
+                        <h5 class="mb-4">Top Regions</h5>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-heading-anim">What Our Clients Say</h2>
+                <p class="text-muted">Trusted by leading enterprises worldwide.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card testimonial-card h-100">
+                        <div class="text-warning mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="font-italic text-muted">"TrackFlow revolutionized our supply chain. The real-time visibility helped us cut delivery times by 20% and significantly improved customer satisfaction."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="client-img me-3">
+                            <div>
+                                <h6 class="mb-0">Robert Fox</h6>
+                                <small class="text-muted">Operations Manager, TechCorp</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card testimonial-card h-100">
+                        <div class="text-warning mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="font-italic text-muted">"The supplier management module is fantastic. We can easily track vendor performance and hold them accountable with concrete data."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="client-img me-3">
+                            <div>
+                                <h6 class="mb-0">Sarah Jenkins</h6>
+                                <small class="text-muted">Supply Chain Director, RetailHub</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card testimonial-card h-100">
+                        <div class="text-warning mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="font-italic text-muted">"A beautiful, intuitive interface combined with powerful routing algorithms. It's the SaaS tool we didn't know we needed."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Client" class="client-img me-3">
+                            <div>
+                                <h6 class="mb-0">Michael Chang</h6>
+                                <small class="text-muted">CEO, Global Freight</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ Section -->
+    <section class="faq-section theme-bg-alt">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <h2 class="section-heading-anim">Frequently Asked Questions</h2>
+                        <p class="text-muted">Everything you need to know about TrackFlow.</p>
+                    </div>
+                    <div class="accordion glass-card p-0 overflow-hidden" id="faqAccordion" data-aos="fade-up" data-aos-delay="100">
+                        <div class="accordion-item border-0 border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How fast is the real-time tracking updated?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Our systems sync every 30 seconds with GPS devices and mobile applications used by the drivers, ensuring you have the most up-to-date location information.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Can I integrate TrackFlow with my current ERP?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Yes! We provide a robust REST API and native integrations for popular ERPs like SAP, Oracle, and Microsoft Dynamics to ensure seamless data flow.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    How do you calculate supplier performance scores?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Scores are calculated automatically based on on-time delivery rates, condition of goods upon arrival, communication responsiveness, and pricing consistency.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curve Divider (Alt to Base) -->
+    <div class="section-divider-container divider-reverse">
+        <svg class="section-divider-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="divider-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--anim-secondary)" stop-opacity="0.1"/>
+                    <stop offset="50%" stop-color="var(--anim-accent)" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="var(--anim-secondary)" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,80 C360,20 720,90 1080,30 C1260,0 1380,20 1440,40 L1440,100 L0,100 Z" fill="var(--bg-color)"></path>
+            <!-- Glowing stroke path -->
+            <path d="M0,80 C360,20 720,90 1080,30 C1260,0 1380,20 1440,40" fill="none" stroke="url(#divider-grad-2)" stroke-width="3" class="divider-glow-line"></path>
+        </svg>
+    </div>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-heading-anim">Contact Us</h2>
+                <p class="text-muted">Get in touch with our team for any inquiries.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="glass-card h-100">
+                        <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Full Name</label>
+                                <input type="text" class="form-control contact-form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Email Address</label>
+                                <input type="email" class="form-control contact-form-control" placeholder="john@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Subject</label>
+                                <input type="text" class="form-control contact-form-control" placeholder="How can we help?" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted small fw-bold">Message</label>
+                                <textarea class="form-control contact-form-control" rows="4" placeholder="Your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="map-container glass-card p-2 h-100">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98731968482413!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes+Square!5e0!3m2!1sen!2sus!4v1510000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Call To Action -->
+    <div class="container">
+        <section class="cta-section shadow-lg" data-aos="zoom-in">
+            <div class="cta-orb cta-orb-1"></div>
+            <div class="cta-orb cta-orb-2"></div>
+            <div class="cta-orb cta-orb-3"></div>
+            <h2 class="display-5 fw-bold mb-4">Transform Your Supply Chain with TrackFlow</h2>
+            <p class="lead text-white-50 mb-5">Join thousands of forward-thinking companies streamlining their logistics operations today.</p>
+            <a href="#" class="btn btn-light btn-lg text-primary fw-bold px-5 rounded-pill shadow">Start Tracking Now</a>
+        </section>
+    </div>
+
+    <!-- 11. Footer -->
+    <footer>
+        <!-- Animated Wave Divider -->
+        <div class="footer-wave-container">
+            <svg class="footer-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+                </defs>
+                <g class="parallax-waves">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(11, 19, 43, 0.4)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(11, 19, 43, 0.6)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(11, 19, 43, 0.8)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#0B132B" />
+                </g>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4">
+                    <a class="navbar-brand text-white fs-3 mb-3 d-block" href="#">
+                        <i class="fa-solid fa-route text-secondary-color"></i> Track<span style="color:var(--secondary-color)">Flow</span>
+                    </a>
+                    <p class="mb-4 pe-lg-5">Smart logistics and supply chain visibility platform designed to simplify complex operations and drive growth.</p>
+                    <div>
+                        <a href="https://twitter.com" target="_blank" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="#" class="footer-link">Home</a>
+                    <a href="#" class="footer-link">Tracking</a>
+                    <a href="#" class="footer-link">Features</a>
+                    <a href="#" class="footer-link">Suppliers</a>
+                    <a href="#" class="footer-link">Analytics</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <hhref="#" class="footer-link">Home</a>
+                    <a href="#" class="footer-link">Real-Time Tracking</a>
+                    <a href="#" class="footer-link">Route Optimization</a>
+                    <a href="#" class="footer-link">Supplier Management</a>
+                    <a href="#" class="footer-link">Analytics</a>
+                    <a href="#" class="footer-link">API Integration</a>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Newsletter Subscription</h5>
+                    <p>Stay updated with our latest features and supply chain insights.</p>
+                    <form class="d-flex mt-3" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control newsletter-input me-2 rounded-pill px-4" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary-custom px-4 d-flex justify-content-center align-items-center" style="border-radius: 50px;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 text-white-50">&copy; 2026 TrackFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant Floating Widget -->
+    <div class="ai-widget-container shadow-lg">
+        <button class="ai-widget-toggle" id="ai-toggle">
+            <i class="fa-solid fa-robot"></i>
+            <span class="pulse-ring"></span>
+        </button>
+        <div class="ai-chat-window glass-card" id="ai-chat-window">
+            <div class="chat-header d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="ai-avatar"><i class="fa-solid fa-robot text-secondary-color animate-pulse"></i></div>
+                    <div>
+                        <h6 class="mb-0">TrackFlow Assistant</h6>
+                        <small class="text-success" style="font-size: 0.7rem;"><i class="fa-solid fa-circle text-success-glow me-1 pulse"></i>AI Agent Online</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" id="ai-close-btn" aria-label="Close"></button>
+            </div>
+            <div class="chat-body d-flex flex-column gap-2" id="chat-body">
+                <div class="chat-message system-message p-2 rounded">
+                    <p class="mb-0 small text-muted">Hello! I am your AI Logistics Assistant. Ask me anything about routes, shipments, or carbon footprint performance.</p>
+                </div>
+            </div>
+            <div class="chat-suggestions d-flex flex-wrap gap-1 mb-2 mt-2">
+                <button class="suggestion-chip" data-query="TRK-987">Track TRK-987</button>
+                <button class="suggestion-chip" data-query="Optimize route">Optimize NY to Boston</button>
+                <button class="suggestion-chip" data-query="Carbon efficiency">Carbon efficiency report</button>
+            </div>
+            <form id="chat-form" class="chat-input-area d-flex gap-2">
+                <input type="text" id="chat-input" placeholder="Ask TrackFlow AI..." class="form-control chat-input-control" required>
+                <button type="submit" class="btn btn-primary-custom p-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px; border-radius: 50%;"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Live Toast Notification Container -->
+    <div id="toast-container" class="position-fixed bottom-0 start-0 p-4" style="z-index: 99999; pointer-events: none;"></div>
+
+    <!-- Scripts -->
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lottie Player -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Vanilla Tilt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
